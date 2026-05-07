@@ -79,7 +79,12 @@ docker compose -f docker-compose.dev.yml up -d
 - タスク: [.kiro/specs/qwen3-tts-service/tasks.md](.kiro/specs/qwen3-tts-service/tasks.md)
 - ステアリング: [.kiro/steering/](.kiro/steering/)
 
-## ライセンス / 利用規約
+## ライセンス
+
+本プロジェクトは **MIT License** のもとで公開されています。全文は
+[LICENSE.txt](LICENSE.txt) を参照してください。Copyright (c) 2026 potofo。
+
+### 参照音声の利用規約
 
 参照音声は本人または許諾済みの音声のみアップロード可能。詳細は Frontend の
 利用規約モーダル（要件 8.6）を参照。

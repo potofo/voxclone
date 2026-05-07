@@ -84,9 +84,12 @@ the pipeline is green.
 - Tasks: [.kiro/specs/qwen3-tts-service/tasks.md](.kiro/specs/qwen3-tts-service/tasks.md)
 - Steering: [.kiro/steering/](.kiro/steering/)
 
-## License & terms of use
+## License
 
-Code is released under the [MIT License](LICENSE.txt).
+This project is licensed under the **MIT License** — see the [LICENSE.txt](LICENSE.txt)
+file for the full text. Copyright (c) 2026 potofo.
+
+### Terms of use for reference audio
 
 Reference audio you upload must be your own voice or audio you have explicit
 permission to use. The full terms-of-use modal in the frontend (Requirement
