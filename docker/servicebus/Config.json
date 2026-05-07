@@ -1,0 +1,26 @@
+{
+  "UserConfig": {
+    "Namespaces": [
+      {
+        "Name": "qwen3-tts-dev",
+        "Queues": [
+          {
+            "Name": "tts-jobs",
+            "Properties": {
+              "DeadLetteringOnMessageExpiration": true,
+              "DefaultMessageTimeToLive": "PT1H",
+              "MaxDeliveryCount": 3,
+              "LockDuration": "PT5M",
+              "RequiresDuplicateDetection": false,
+              "RequiresSession": false
+            }
+          }
+        ],
+        "Topics": []
+      }
+    ]
+  },
+  "LoggingConfig": {
+    "Type": "Console"
+  }
+}

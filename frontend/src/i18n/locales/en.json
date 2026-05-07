@@ -1,0 +1,141 @@
+{
+  "common": {
+    "appName": "Qwen3-TTS Voice Clone",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "language": "Language",
+    "japanese": "日本語",
+    "english": "English",
+    "loading": "Loading…",
+    "error": "Error",
+    "retry": "Retry",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "download": "Download",
+    "create": "Create",
+    "upload": "Upload",
+    "back": "Back",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "profiles": "Profiles",
+    "synthesize": "Synthesize",
+    "clone": "One-shot",
+    "jobs": "Jobs",
+    "settings": "Settings"
+  },
+  "auth": {
+    "title": "Qwen3-TTS Voice Clone Service",
+    "tagline": "Sign in with your Microsoft Entra ID corporate account.",
+    "signInWithEntra": "Sign in with Entra ID",
+    "checkingSession": "Checking session…",
+    "callbackError": "Sign-in failed. Please try again.",
+    "signedOut": "You have been signed out."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "totalProfiles": "Voice profiles",
+    "activeJobs": "Active jobs",
+    "recentJobs": "Recent jobs",
+    "noJobs": "No jobs yet",
+    "createProfile": "Create profile",
+    "synthesizeNow": "Synthesize"
+  },
+  "profiles": {
+    "title": "Voice profiles",
+    "noProfiles": "No voice profiles yet.",
+    "newFromAudio": "Create from audio",
+    "uploadPt": "Upload .pt",
+    "search": "Search",
+    "columnName": "Name",
+    "columnSource": "Source",
+    "columnCreatedAt": "Created at",
+    "columnActions": "Actions",
+    "sourceGenerated": "Generated",
+    "sourceUploaded": "Uploaded",
+    "deleteConfirm": "Delete this profile?",
+    "deleted": "Profile deleted."
+  },
+  "errors": {
+    "fetchFailed": "Failed to load data.",
+    "deleteFailed": "Delete failed."
+  },
+  "profileCreate": {
+    "title": "Create profile from audio",
+    "refAudio": "Reference audio",
+    "refAudioHelp": "WAV / MP3 / FLAC / M4A / OGG, ≤ 20 MB, ≤ 30 s",
+    "dropOrClick": "Drag and drop a file, or click to select",
+    "fileTooLarge": "File exceeds 20 MB.",
+    "fileTypeUnsupported": "Unsupported file format.",
+    "refText": "Reference text",
+    "refTextHelp": "What the reference audio says (max 500 chars)",
+    "xVectorOnly": "Speaker embedding only (no reference text)",
+    "name": "Display name (optional)",
+    "submit": "Create",
+    "successCreated": "Profile creation accepted."
+  },
+  "profileUpload": {
+    "title": "Upload .pt file",
+    "ptFile": ".pt file",
+    "ptHelp": "Voice profile saved by torch.save() (≤ 50 MB)",
+    "name": "Display name (optional)",
+    "submit": "Upload",
+    "success": "Profile uploaded."
+  },
+  "terms": {
+    "title": "Terms of use",
+    "body": "Reference audio must be your own voice, or audio you have permission to use. Uploading third-party audio without consent is prohibited.",
+    "checkbox": "I agree to the terms above",
+    "agree": "Agree and upload",
+    "decline": "Cancel"
+  },
+  "charCount": "{{current}}/{{max}} characters",
+  "synthesize": {
+    "title": "Synthesize",
+    "selectProfile": "Profile",
+    "noProfile": "Select a profile",
+    "text": "Synthesis text",
+    "textHelp": "Up to 2,000 characters",
+    "language": "Language",
+    "syncMode": "Synchronous (≤ 200 chars only)",
+    "submit": "Synthesize",
+    "preparing": "Creating job…",
+    "queued": "Job {{jobId}} queued.",
+    "playerLabel": "Result"
+  },
+  "clone": {
+    "title": "One-shot synthesis",
+    "refAudio": "Reference audio",
+    "refText": "Reference text",
+    "text": "Synthesis text",
+    "submit": "Synthesize"
+  },
+  "jobs": {
+    "title": "Jobs",
+    "noJobs": "No jobs yet.",
+    "columnId": "ID",
+    "columnType": "Type",
+    "columnStatus": "Status",
+    "columnCreatedAt": "Created at",
+    "detailTitle": "Job detail",
+    "progressLabel": "Progress",
+    "coldStart": "Warming up the GPU (up to 60 s).",
+    "cancel": "Cancel",
+    "cancelConfirm": "Cancel this job?"
+  },
+  "settings": {
+    "title": "Settings",
+    "userInfo": "User info",
+    "id": "ID",
+    "email": "Email",
+    "name": "Display name",
+    "roles": "Roles",
+    "tokenSection": "API token",
+    "tokenHelp": "Active access token for the current session (copyable)",
+    "copy": "Copy",
+    "copied": "Copied"
+  }
+}

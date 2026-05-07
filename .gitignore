@@ -1,0 +1,79 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.tox/
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# uv
+.uv/
+
+# Node
+node_modules/
+.npm/
+*.tsbuildinfo
+.next/
+out/
+.turbo/
+.parcel-cache/
+
+# Frontend build artifacts
+frontend/dist/
+frontend/build/
+frontend/.vite/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Local env files
+.env
+.env.local
+.env.*.local
+!.env.sample
+
+# Logs
+*.log
+logs/
+
+# Local data / artefacts
+*.wav
+*.pt
+!**/fixtures/**/*.wav
+!**/fixtures/**/*.pt
+local_data/
+tmp/
+outputs/
+
+# Docker / compose runtime
+.docker/
+postgres-data/
+azurite-data/
+
+# OS
+ehthumbs.db
+
+# Bicep / Azure
+*.bicepparam.local

@@ -1,0 +1,141 @@
+{
+  "common": {
+    "appName": "Qwen3-TTS ボイスクローン",
+    "signIn": "サインイン",
+    "signOut": "サインアウト",
+    "language": "言語",
+    "japanese": "日本語",
+    "english": "English",
+    "loading": "読み込み中…",
+    "error": "エラー",
+    "retry": "再試行",
+    "cancel": "キャンセル",
+    "save": "保存",
+    "delete": "削除",
+    "download": "ダウンロード",
+    "create": "作成",
+    "upload": "アップロード",
+    "back": "戻る",
+    "yes": "はい",
+    "no": "いいえ"
+  },
+  "nav": {
+    "dashboard": "ダッシュボード",
+    "profiles": "プロファイル",
+    "synthesize": "合成",
+    "clone": "ワンショット合成",
+    "jobs": "ジョブ",
+    "settings": "設定"
+  },
+  "auth": {
+    "title": "Qwen3-TTS ボイスクローンサービス",
+    "tagline": "Microsoft Entra ID で社内アカウントにサインインしてください。",
+    "signInWithEntra": "Entra ID でサインイン",
+    "checkingSession": "セッションを確認しています…",
+    "callbackError": "サインインに失敗しました。再度お試しください。",
+    "signedOut": "サインアウトしました。"
+  },
+  "dashboard": {
+    "title": "ダッシュボード",
+    "totalProfiles": "プロファイル数",
+    "activeJobs": "進行中のジョブ",
+    "recentJobs": "最近のジョブ",
+    "noJobs": "ジョブはまだありません",
+    "createProfile": "プロファイル作成",
+    "synthesizeNow": "合成を開始"
+  },
+  "profiles": {
+    "title": "プロファイル一覧",
+    "noProfiles": "プロファイルがまだありません。",
+    "newFromAudio": "音声から作成",
+    "uploadPt": ".pt をアップロード",
+    "search": "検索",
+    "columnName": "名前",
+    "columnSource": "ソース",
+    "columnCreatedAt": "作成日時",
+    "columnActions": "操作",
+    "sourceGenerated": "音声から生成",
+    "sourceUploaded": "アップロード",
+    "deleteConfirm": "このプロファイルを削除しますか？",
+    "deleted": "プロファイルを削除しました。"
+  },
+  "errors": {
+    "fetchFailed": "情報の取得に失敗しました。",
+    "deleteFailed": "削除に失敗しました。"
+  },
+  "profileCreate": {
+    "title": "音声からプロファイル作成",
+    "refAudio": "参照音声",
+    "refAudioHelp": "WAV / MP3 / FLAC / M4A / OGG・20MB 以内・30 秒以内",
+    "dropOrClick": "ファイルをドラッグ＆ドロップ、またはクリックして選択",
+    "fileTooLarge": "ファイルサイズが 20MB を超えています。",
+    "fileTypeUnsupported": "対応していないファイル形式です。",
+    "refText": "参照テキスト",
+    "refTextHelp": "参照音声の発話内容を入力（500 文字以内）",
+    "xVectorOnly": "話者埋め込みのみ（参照テキストなし）",
+    "name": "表示名（任意）",
+    "submit": "作成",
+    "successCreated": "プロファイル作成リクエストを受け付けました。"
+  },
+  "profileUpload": {
+    "title": ".pt ファイルアップロード",
+    "ptFile": ".pt ファイル",
+    "ptHelp": "torch.save() で保存された Voice Profile（50MB 以内）",
+    "name": "表示名（任意）",
+    "submit": "アップロード",
+    "success": "プロファイルをアップロードしました。"
+  },
+  "terms": {
+    "title": "利用規約への同意",
+    "body": "アップロードする参照音声は、本人の声、または本人から許諾を得た声に限ります。第三者の声を無断でアップロードすることは禁止されています。",
+    "checkbox": "上記に同意します",
+    "agree": "同意してアップロード",
+    "decline": "キャンセル"
+  },
+  "charCount": "{{current}}/{{max}} 文字",
+  "synthesize": {
+    "title": "合成",
+    "selectProfile": "プロファイル",
+    "noProfile": "プロファイルを選択してください",
+    "text": "合成テキスト",
+    "textHelp": "2,000 文字以内",
+    "language": "言語",
+    "syncMode": "同期実行（200 文字以下のみ）",
+    "submit": "合成",
+    "preparing": "ジョブを作成中…",
+    "queued": "ジョブ {{jobId}} を作成しました。",
+    "playerLabel": "合成結果"
+  },
+  "clone": {
+    "title": "ワンショット合成",
+    "refAudio": "参照音声",
+    "refText": "参照テキスト",
+    "text": "合成テキスト",
+    "submit": "合成"
+  },
+  "jobs": {
+    "title": "ジョブ一覧",
+    "noJobs": "ジョブはまだありません。",
+    "columnId": "ID",
+    "columnType": "種別",
+    "columnStatus": "状態",
+    "columnCreatedAt": "作成日時",
+    "detailTitle": "ジョブ詳細",
+    "progressLabel": "進捗",
+    "coldStart": "GPU をウォームアップしています（最大 60 秒）。",
+    "cancel": "キャンセル",
+    "cancelConfirm": "このジョブをキャンセルしますか？"
+  },
+  "settings": {
+    "title": "設定",
+    "userInfo": "ユーザー情報",
+    "id": "ID",
+    "email": "メール",
+    "name": "表示名",
+    "roles": "ロール",
+    "tokenSection": "API トークン",
+    "tokenHelp": "現在のセッションで使用中のアクセストークン（コピー可能）",
+    "copy": "コピー",
+    "copied": "コピーしました"
+  }
+}

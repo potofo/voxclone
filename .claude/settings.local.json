@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(powershell -ExecutionPolicy ByPass -c \"irm https://astral.sh/uv/install.ps1 | iex\" 2>&1 | Select-Object -Last 30)",
+      "Bash(export PATH=\"/c/Users/portf/.local/bin:$PATH\")",
+      "Bash(uv sync *)",
+      "Bash(uv run *)"
+    ]
+  }
+}

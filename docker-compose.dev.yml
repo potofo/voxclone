@@ -1,0 +1,117 @@
+# ======================================================================
+# Local development emulator stack for the Qwen3-TTS service.
+#
+# Brings up:
+#   * postgres        — PostgreSQL 16 with the ``qwen3`` database/user
+#   * azurite         — Azure Blob Storage emulator
+#   * sbemulator      — Azure Service Bus emulator (requires sb-mssql)
+#   * sb-mssql        — SQL Server backing store for the Service Bus emulator
+#   * bootstrap       — One-shot job that creates blob containers + queue
+#
+# Usage:
+#   docker compose -f docker-compose.dev.yml up -d
+#   docker compose -f docker-compose.dev.yml logs -f bootstrap   # idempotent
+# ======================================================================
+name: qwen3-tts-dev
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: qwen3
+      POSTGRES_USER: qwen3
+      POSTGRES_PASSWORD: qwen3
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/00-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qwen3 -d qwen3"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:latest
+    command:
+      - azurite
+      - --blobHost
+      - "0.0.0.0"
+      - --queueHost
+      - "0.0.0.0"
+      - --tableHost
+      - "0.0.0.0"
+      - --skipApiVersionCheck
+    ports:
+      - "10000:10000"   # Blob
+      - "10001:10001"   # Queue (unused, reserved)
+      - "10002:10002"   # Table (unused, reserved)
+    volumes:
+      - azurite-data:/data
+    healthcheck:
+      test: ["CMD", "nc", "-z", "127.0.0.1", "10000"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  sb-mssql:
+    image: mcr.microsoft.com/azure-sql-edge:latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "DevP@ssw0rd!"
+    ports:
+      - "1433:1433"
+    healthcheck:
+      test:
+        - "CMD-SHELL"
+        - "/opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P DevP@ssw0rd! -Q 'SELECT 1' || exit 1"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  sbemulator:
+    image: mcr.microsoft.com/azure-messaging/servicebus-emulator:latest
+    depends_on:
+      sb-mssql:
+        condition: service_healthy
+    environment:
+      ACCEPT_EULA: "Y"
+      SQL_SERVER: sb-mssql
+      MSSQL_SA_PASSWORD: "DevP@ssw0rd!"
+    ports:
+      - "5672:5672"   # AMQP
+      - "5300:5300"   # mgmt
+    volumes:
+      - ./docker/servicebus/Config.json:/ServiceBus_Emulator/ConfigFiles/Config.json:ro
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 5672 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  bootstrap:
+    image: python:3.12-slim
+    depends_on:
+      azurite:
+        condition: service_healthy
+      sbemulator:
+        condition: service_healthy
+    environment:
+      # Azurite default connection string is well-known and documented at
+      # https://learn.microsoft.com/azure/storage/common/storage-use-azurite#well-known-storage-account-and-key
+      # — paste it into a local ``.env`` file (or ``export``) and docker-compose
+      # will substitute it here. Keeping it out of the repo avoids tripping
+      # secret scanners that flag the literal account key.
+      AZURE_STORAGE_CONNECTION_STRING: "${AZURITE_CONNECTION_STRING:-}"
+      AZURE_BLOB_CONTAINER_PROFILES: profiles
+      AZURE_BLOB_CONTAINER_OUTPUTS: outputs
+      AZURE_BLOB_CONTAINER_TMP: tmp
+    volumes:
+      - ./scripts/dev:/scripts:ro
+    command: ["/bin/sh", "-c", "pip install --quiet azure-storage-blob>=12.20 && python /scripts/bootstrap_storage.py"]
+    restart: "no"
+
+volumes:
+  postgres-data:
+  azurite-data:
